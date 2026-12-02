@@ -1,0 +1,12 @@
+PyQt6>=6.6
+mediapipe==0.10.21
+opencv-contrib-python>=4.8,<4.12
+numpy>=1.24,<2
+pyvista>=0.43
+pyvistaqt>=0.11
+vtk>=9.3
+sympy>=1.12
+antlr4-python3-runtime==4.11.1
+matplotlib>=3.8
+pillow>=10
+pix2tex>=0.1.2
