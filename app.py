@@ -44,6 +44,7 @@ GRAB_RADIUS = 0.09
 DEPTH_GAIN = 1.5
 SLIDER_STEPS = 1000
 MATH_PARSER = MathTextParser("path")
+FUNCTION_GAP = re.compile(r"(?<=[\w})])\s*\\(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|sec|csc|cot|ln|log|exp)(?![A-Za-z])")
 OBJECT_EQUATION = re.compile(r"^\s*([A-Za-z])\s*=\s*([-+]?\d*\.?\d+)\s*$")
 BADGES = {
     Pose.NONE: "Idle",
@@ -72,7 +73,7 @@ QLabel#error { color: #c62828; }
 
 def latex_pixmap(tex: str, color: str, size: int) -> QPixmap | None:
     buffer = io.BytesIO()
-    text = f"${' '.join(tex.split())}$"
+    text = "$" + FUNCTION_GAP.sub(r"\\,\\\1", " ".join(tex.split())) + "$"
     prop = FontProperties(size=size)
     try:
         width, height, depth, _, _ = MATH_PARSER.parse(text, dpi=72, prop=prop)
@@ -96,6 +97,7 @@ class MathLabel(QLabel):
 
     def set_tex(self, tex: str) -> None:
         self._tex = tex
+        self.clear()
         pixmap = latex_pixmap(tex, self.color, self._size) if tex else None
         if pixmap is None:
             self.setText(tex)
